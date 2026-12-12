@@ -106,6 +106,17 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
       
       document.head.appendChild(gtagScript);
     `)
+  } else if (cfg.analytics?.provider === "cloudflare") {
+    // Cloudflare Web Analytics beacon. spa: true makes it record a pageview on
+    // each client-side (history API) navigation, which Quartz's SPA router uses.
+    const cfBeacon = JSON.stringify({ token: cfg.analytics.token, spa: true })
+    componentResources.afterDOMLoaded.push(`
+      const cfScript = document.createElement('script');
+      cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      cfScript.type = 'module';
+      cfScript.setAttribute('data-cf-beacon', ${JSON.stringify(cfBeacon)});
+      document.head.appendChild(cfScript);
+    `)
   } else if (cfg.analytics?.provider === "plausible") {
     const plausibleHost = cfg.analytics.host ?? "https://plausible.io"
     componentResources.afterDOMLoaded.push(`
