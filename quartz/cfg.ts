@@ -51,6 +51,10 @@ export type Analytics =
       provider: "vercel"
     }
   | {
+      provider: "cloudflare"
+      token: string
+    }
+  | {
       provider: "rybbit"
       siteId: string
       host?: string

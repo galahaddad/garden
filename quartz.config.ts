@@ -12,7 +12,9 @@ const config: QuartzConfig = {
     enableSPA: true,
     enablePopovers: true,
     analytics: {
-      provider: "plausible",
+      // Cloudflare Web Analytics site token for garden.ralphhaddad.xyz (public by design).
+      provider: "cloudflare",
+      token: "42ea4ce970e948689e4388d0aadae4d2",
     },
     locale: "en-US",
     baseUrl: "garden.ralphhaddad.xyz",
